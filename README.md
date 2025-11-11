@@ -1,19 +1,8 @@
-# A mathplot example with a Dear ImGui frame to set options
+# Lotka Volterra example
 
-This example project demonstrates how you can write and build a
-program that uses [mathplot](https://github.com/sebsjames/mathplot) as
-a library along with a little Dear ImGui frame to set (and act on) options
-for the visualization.
-
-![A screenshot of this program](https://github.com/sebsjames/mathplot_imgui/blob/main/prog1.png?raw=true)
-
-This project is just one `CMakeLists.txt` file containing the commands
-required to use mathplot (with imgui) and a single target (prog1),
-which compiles the example program `prog1.cpp`.
-
-To make your own program, you could either replace
-prog1.cpp with your own code, or incorporate the relevant parts of the
-CMakeLists.txt file into your own CMakeLists.txt in another project.
+A Lotka Volterra population model reaction diffusion system. This
+implementation uses [mathplot](https://github.com/sebsjames/mathplot)
+as a library for visualization and Dear ImGUI for a simple user-interface
 
 ## Dependencies
 
@@ -56,19 +45,19 @@ To build and run the example:
 
 ```bash
 # Clone this example
-git clone git@github.com:sebsjames/mathplot_imgui # or your fork of it
+git clone git@github.com:sebsjames/lotkavolterra
 
 # Clone, copy or symlink mathplot INSIDE your example:
-cd mathplot_imgui # or whatever you named your fork/copy
+cd lotkavolterra
 git clone --recurse-submodules git@github.com:sebsjames/mathplot
 
 # Clone, copy or symlink Dear ImGui INSIDE your example:
 git clone git@github.com:ocornut/imgui
 
-# Build prog1 in a 'build' directory
+# Build in a 'build' directory
 mkdir build
 cd build
 cmake ..
 make
-./prog1 # You should see a window containing a geodesic polynomial and an ImGui!
+./lk lk.json
 ```
