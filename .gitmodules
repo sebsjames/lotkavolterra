@@ -10,6 +10,3 @@
 [submodule "mathplot"]
 	path = mathplot
 	url = https://github.com/sebsjames/mathplot
-[submodule "imgui"]
-	path = imgui
-	url = https://github.com/ocurnut/imgui
