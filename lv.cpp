@@ -135,19 +135,8 @@ int main (int argc, char **argv)
     // Set a dark blue background (black is the default). This value has the order
     // 'RGBA', though the A(alpha) makes no difference.
     v1.bgcolour = {0.0f, 0.0f, 0.2f, 1.0f};
-    // You can tweak the near and far clipping planes
-    v1.zNear = 0.001;
-    v1.zFar = 20;
-    // And the field of view of the visual scene.
-    v1.fov = 45;
-    // You can lock movement of the scene
-    v1.sceneLocked (conf.get<bool> ("sceneLocked", false));
-    // You can set the default scene x/y/z offsets
-    v1.setSceneTrans (conf.get<float> ("x_default", 0.0f),
-                      conf.get<float> ("y_default", 0.0f),
-                      conf.get<float> ("z_default", -5.0f));
-    // Make this larger to "scroll in and out of the image" faster
-    v1.scenetrans_stepsize = 0.5;
+    v1.setSceneTrans (sm::vec<float,3>{ float{0}, float{0}, float{-4.38424} });
+    v1.rotateAboutNearest (true);
 
     // if using plotting, then set up the render clock
     steady_clock::time_point lastrender = steady_clock::now();
@@ -225,7 +214,7 @@ int main (int argc, char **argv)
     float xzero = 0.0f;
 
     // A. Offset in x direction to the left.
-    xzero -= 0.5*RD.hg->width();
+    xzero -= 0.55 * RD.hg->width();
     spatOff = { xzero, 0.0, 0.0 };
     auto uvm = std::make_unique<mplot::HexGridVisual<FLT>> (RD.hg.get(), spatOff);
     uvm->set_parent (v1.get_id());
@@ -236,7 +225,7 @@ int main (int argc, char **argv)
     auto uvmp = v1.addVisualModel (uvm);
 
     // B. Offset in x direction to the right.
-    xzero += RD.hg->width();
+    xzero += 1.1 * RD.hg->width();
     spatOff = { xzero, 0.0, 0.0 };
     auto vvm = std::make_unique<mplot::HexGridVisual<FLT>> (RD.hg.get(), spatOff);
     vvm->set_parent (v1.get_id());
@@ -248,7 +237,7 @@ int main (int argc, char **argv)
 
     // Start the loop
     bool finished = false;
-    while (finished == false) {
+    while (finished == false && !v1.readyToFinish()) {
         // Step the model
         RD.step();
 
